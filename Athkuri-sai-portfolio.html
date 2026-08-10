@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Athkuri Sai — Java Full Stack Developer, MSc Artificial Intelligence student and software developer portfolio.">
+  <title>Athkuri Sai | AI & Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#070b14; --surface:#0e1422; --surface2:#121a2b; --text:#f4f7fb;
+      --muted:#9aa7bd; --line:rgba(255,255,255,.09); --accent:#66e3ff;
+      --accent2:#7c5cff; --max:1180px; --radius:22px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 80% 10%,rgba(124,92,255,.15),transparent 28%),radial-gradient(circle at 10% 30%,rgba(102,227,255,.09),transparent 25%),var(--bg);color:var(--text);line-height:1.65}
+    a{color:inherit;text-decoration:none}.container{width:min(92%,var(--max));margin:auto}
+    .nav{position:fixed;top:0;left:0;right:0;z-index:20;background:rgba(7,11,20,.72);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:"Space Grotesk";font-weight:700;font-size:1.25rem}.brand span{color:var(--accent)}
+    .links{display:flex;gap:26px;align-items:center}.links a{color:var(--muted);font-size:.92rem}.links a:hover{color:var(--text)}
+    .menu{display:none;background:none;border:0;color:white;font-size:1.5rem}
+    .hero{min-height:100vh;display:grid;place-items:center;padding-top:90px;position:relative;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:center}
+    .eyebrow{display:inline-flex;padding:7px 12px;border:1px solid var(--line);border-radius:999px;color:var(--accent);background:rgba(102,227,255,.05);font-size:.82rem;margin-bottom:22px}
+    h1{font-family:"Space Grotesk";font-size:clamp(3rem,7vw,6.2rem);line-height:.96;letter-spacing:-.055em;margin-bottom:22px}
+    .gradient{background:linear-gradient(110deg,var(--text),var(--accent),#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:650px;color:var(--muted);font-size:1.1rem}
+    .actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+    .btn{padding:13px 19px;border-radius:12px;border:1px solid var(--line);font-weight:700;display:inline-flex;gap:8px;align-items:center}
+    .btn.primary{background:linear-gradient(100deg,var(--accent2),#4e9fff);border:0}.btn:hover{transform:translateY(-2px)}
+    .photo-wrap{justify-self:end;width:min(390px,100%);padding:10px;border-radius:32px;background:linear-gradient(145deg,rgba(102,227,255,.7),rgba(124,92,255,.35),transparent);box-shadow:0 30px 90px rgba(0,0,0,.45)}
+    .photo{width:100%;display:block;border-radius:25px;aspect-ratio:4/5;object-fit:cover;object-position:center top;filter:saturate(.95)}
+    .section{padding:110px 0}.section-head{display:flex;justify-content:space-between;gap:30px;align-items:end;margin-bottom:38px}
+    .kicker{color:var(--accent);text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}
+    h2{font-family:"Space Grotesk";font-size:clamp(2rem,4vw,3.3rem);letter-spacing:-.04em}
+    .section-head p{color:var(--muted);max-width:520px}
+    .about{display:grid;grid-template-columns:1fr 1fr;gap:22px}.card{background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .card p{color:var(--muted)}.facts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:20px}.fact{padding:18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.025)}.fact strong{display:block;color:var(--text)}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.skill h3{margin-bottom:14px;font-size:1rem}.chips{display:flex;gap:9px;flex-wrap:wrap}.chip{padding:7px 11px;border-radius:999px;background:rgba(102,227,255,.06);border:1px solid var(--line);color:#c8d3e4;font-size:.82rem}
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.project{min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.project .num{font-family:"Space Grotesk";font-size:3rem;color:rgba(255,255,255,.13)}.project h3{font-size:1.35rem;margin:10px 0}.project p{margin-bottom:18px}.stack{font-size:.8rem;color:var(--accent)}
+    .timeline{position:relative;display:grid;gap:18px}.timeline:before{content:"";position:absolute;left:9px;top:10px;bottom:10px;width:1px;background:var(--line)}.edu{position:relative;padding-left:40px}.dot{position:absolute;left:3px;top:10px;width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 6px rgba(102,227,255,.08)}.edu h3{font-size:1.15rem}.edu small{color:var(--accent)}.edu p{color:var(--muted);margin-top:6px}
+    .certs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.cert{overflow:hidden;padding:0}.cert img{width:100%;height:240px;object-fit:cover;background:white}.cert-body{padding:18px}.cert-body h3{font-size:.95rem}.cert-body p{color:var(--muted);font-size:.8rem;margin-top:5px}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:22px}.contact-list{display:grid;gap:12px;margin-top:20px}.contact-item{padding:15px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.025)}.contact-item span{color:var(--muted);display:block;font-size:.75rem}.contact-item a{word-break:break-word}
+    footer{padding:30px 0;border-top:1px solid var(--line);color:var(--muted);text-align:center;font-size:.85rem}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+    @media(max-width:900px){.hero-grid,.about,.contact{grid-template-columns:1fr}.photo-wrap{justify-self:center;max-width:330px}.skills{grid-template-columns:1fr 1fr}.certs{grid-template-columns:1fr 1fr}.links{display:none}.menu{display:block}}
+    @media(max-width:600px){.section{padding:80px 0}.skills,.projects,.certs,.facts{grid-template-columns:1fr}h1{font-size:3.2rem}.nav-inner{height:66px}}
+  </style>
+</head>
+<body>
+  <header class="nav"><div class="container nav-inner">
+    <a class="brand" href="#home">AS<span>.</span></a>
+    <nav class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#education">Education</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a>
+    </nav>
+    <button class="menu" aria-label="Menu">☰</button>
+  </div></header>
+
+  <main>
+    <section class="hero" id="home"><div class="container hero-grid">
+      <div class="reveal">
+        <div class="eyebrow">OPEN TO GRADUATE SOFTWARE / AI OPPORTUNITIES</div>
+        <h1>Hi, I'm <span class="gradient">Athkuri Sai.</span></h1>
+        <p>Java Full Stack Developer and MSc Artificial Intelligence student focused on building secure, scalable software and practical AI solutions.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View Projects →</a>
+          <a class="btn" href="assets/Sai-Athkuri-CV.pdf" target="_blank">Download CV ↓</a>
+        </div>
+      </div>
+      <div class="photo-wrap reveal"><img class="photo" src="assets/profile.jpg" alt="Athkuri Sai professional portrait"></div>
+    </div></section>
+
+    <section class="section" id="about"><div class="container">
+      <div class="section-head reveal"><div><div class="kicker">01 / About</div><h2>Developer with an AI direction.</h2></div></div>
+      <div class="about">
+        <div class="card reveal"><p>I'm Athkuri Sai, a Computer Science & Engineering graduate and MSc Artificial Intelligence student. My background combines Java full-stack development, Python, databases, REST APIs and academic work in blockchain and cloud security.</p><p style="margin-top:14px">I'm looking for an entry-level software development or AI-focused opportunity where I can contribute to innovative products while continuing to strengthen my technical expertise.</p></div>
+        <div class="card reveal"><div class="facts">
+          <div class="fact"><strong>B.Tech</strong><span>Computer Science & Engineering</span></div>
+          <div class="fact"><strong>MSc AI</strong><span>University of Roehampton</span></div>
+          <div class="fact"><strong>Focus</strong><span>Software • AI • ML</span></div>
+          <div class="fact"><strong>Based in</strong><span>London, England</span></div>
+        </div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="skills"><div class="container">
+      <div class="section-head reveal"><div><div class="kicker">02 / Skills</div><h2>Tools I build with.</h2></div></div>
+      <div class="skills">
+        <div class="card skill reveal"><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">Python</span><span class="chip">JavaScript</span><span class="chip">SQL</span></div></div>
+        <div class="card skill reveal"><h3>Frameworks</h3><div class="chips"><span class="chip">Spring Boot</span><span class="chip">Hibernate</span><span class="chip">React.js</span></div></div>
+        <div class="card skill reveal"><h3>Web</h3><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">REST APIs</span></div></div>
+        <div class="card skill reveal"><h3>Databases</h3><div class="chips"><span class="chip">MySQL</span><span class="chip">Oracle SQL</span></div></div>
+        <div class="card skill reveal"><h3>Tools</h3><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Eclipse</span><span class="chip">PgAdmin</span></div></div>
+        <div class="card skill reveal"><h3>Cloud & Other</h3><div class="chips"><span class="chip">AWS / Cloud APIs</span><span class="chip">Cryptography</span><span class="chip">Basic AI/ML</span></div></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="projects"><div class="container">
+      <div class="section-head reveal"><div><div class="kicker">03 / Projects</div><h2>Selected work.</h2></div><p>Academic projects that demonstrate secure systems thinking, backend development and practical problem solving.</p></div>
+      <div class="projects">
+        <article class="card project reveal"><div><div class="num">01</div><h3>Decentralized Web Hosting Using Blockchain</h3><p>Built a peer-to-peer blockchain-based platform for secure website hosting, using cryptographic algorithms to protect data integrity and security while reducing single points of failure.</p></div><div class="stack">PYTHON · CRYPTOGRAPHY · BLOCKCHAIN</div></article>
+        <article class="card project reveal"><div><div class="num">02</div><h3>Secure Health Data Sharing on Cloud</h3><p>Designed a cloud-based framework for secure storage and transmission of Personal Health Records, enabling controlled access for authorised entities and reducing duplication.</p></div><div class="stack">JAVA · MYSQL · CLOUD APIs</div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="education"><div class="container">
+      <div class="section-head reveal"><div><div class="kicker">04 / Education</div><h2>Academic journey.</h2></div></div>
+      <div class="card timeline">
+        <div class="edu reveal"><span class="dot"></span><h3>MSc Artificial Intelligence</h3><small>University of Roehampton · London · Current</small><p>Postgraduate study focused on artificial intelligence and advanced computing.</p></div>
+        <div class="edu reveal"><span class="dot"></span><h3>B.Tech — Computer Science & Engineering</h3><small>Sri Indu Institute of Engineering & Technology · Aug 2020 – May 2024 · CGPA 6.5</small><p>Computer science foundation with software development and project work.</p></div>
+        <div class="edu reveal"><span class="dot"></span><h3>Intermediate — MPC</h3><small>Kavitha Junior College · Jun 2018 – Mar 2020 · 90%</small></div>
+        <div class="edu reveal"><span class="dot"></span><h3>SSC</h3><small>Kodad Talent School · Jun 2017 – Apr 2018 · 82%</small></div>
+      </div>
+    </div></section>
+
+    <section class="section" id="certificates"><div class="container">
+      <div class="section-head reveal"><div><div class="kicker">05 / Certifications</div><h2>Proof of learning.</h2></div></div>
+      <div class="certs">
+        <article class="card cert reveal"><img src="assets/certificates/advanced-java.jpg" alt="Advanced Java certificate"><div class="cert-body"><h3>Advanced Java</h3><p>QSpiders / JSpiders · 2025</p></div></article>
+        <article class="card cert reveal"><img src="assets/certificates/python-training.jpg" alt="Python Training certificate"><div class="cert-body"><h3>Python Training</h3><p>Besant Technologies · 2023</p></div></article>
+        <article class="card cert reveal"><img src="assets/certificates/python-data-science.jpg" alt="IBM Python for Data Science certificate"><div class="cert-body"><h3>Python for Data Science</h3><p>IBM · 2024</p></div></article>
+        <article class="card cert reveal"><img src="assets/certificates/cyber-security-internship.jpg" alt="Cyber Security and Ethical Hacking internship certificate"><div class="cert-body"><h3>Cyber Security & Ethical Hacking</h3><p>CodTech IT Solutions · 2024</p></div></article>
+      </div>
+    </div></section>
+
+    <section class="section" id="contact"><div class="container">
+      <div class="section-head reveal"><div><div class="kicker">06 / Contact</div><h2>Let's build something useful.</h2></div></div>
+      <div class="contact">
+        <div class="card reveal"><p>I'm interested in graduate software development, Java full-stack, AI and related opportunities. Feel free to connect with me.</p>
+          <div class="contact-list">
+            <div class="contact-item"><span>Email</span><a href="mailto:saiathkuri19@gmail.com">saiathkuri19@gmail.com</a></div>
+            <div class="contact-item"><span>Phone</span><a href="tel:+447721028128">+44 7721028128</a></div>
+            <div class="contact-item"><span>GitHub</span><a href="https://github.com/saiathkuri19" target="_blank">github.com/saiathkuri19</a></div>
+            <div class="contact-item"><span>LinkedIn</span><a href="https://www.linkedin.com/in/athkurisai/" target="_blank">linkedin.com/in/athkurisai</a></div>
+          </div>
+        </div>
+        <div class="card reveal"><h3 style="margin-bottom:10px">Quick profile</h3><p>Java Full Stack Developer · Python · Spring Boot · React.js · MySQL · REST APIs · Git/GitHub · AI/ML learner</p><div class="actions"><a class="btn primary" href="mailto:saiathkuri19@gmail.com?subject=Portfolio%20Opportunity">Email Me →</a><a class="btn" href="https://github.com/saiathkuri19" target="_blank">GitHub ↗</a></div></div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container">© 2026 Athkuri Sai · Built for software & AI opportunities.</div></footer>
+  <script>
+    const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('show')), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const menu=document.querySelector('.menu'), links=document.querySelector('.links');
+    menu?.addEventListener('click',()=>{links.style.display=links.style.display==='flex'?'none':'flex';links.style.position='absolute';links.style.top='66px';links.style.right='4%';links.style.flexDirection='column';links.style.background='#0e1422';links.style.padding='18px';links.style.border='1px solid rgba(255,255,255,.09)';links.style.borderRadius='16px';});
+  </script>
+</body>
+</html>
